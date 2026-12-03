@@ -1,0 +1,8 @@
+snapshot_date,row,age_shown,opening_words,format,topic_tag_draft,call_to_action_draft,reactions,comments,reposts,impressions,clicks,note
+2026-12-03,1,1w,"Today, California's Legislature must send many decisions",quote image,legislature limits,answer a question,0,0,1,,,marked Edited
+2026-12-03,2,1w,"California has two kinds of statutes",video,initiative statutes,listen to podcast,0,0,1,,,
+2026-12-03,3,1w,"There were 14 state propositions",video,ballot overload,listen to podcast,3,0,1,,,
+2026-12-03,4,1mo,"Launch match! A generous donor",link preview,fundraising,donate,1,0,1,,,
+2026-12-03,5,1mo,"Hosting or attending a ballot review party",image with QR code,ballot overload,sign petition,1,0,0,,,
+2026-12-03,6,1mo,"Officially launching today!",link preview,launch,sign petition,0,0,2,,,same visible opening and link as row 7
+2026-12-03,7,1mo,"Officially launching today!",link preview,launch,sign petition,7,0,15,,,same visible opening and link as row 6

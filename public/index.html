@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>LinkedIn post performance (mock)</title>
+<style>
+:root{--ink:#1e2147;--bg:#fff;--panel:#f3f4f8;--line:#d9dbe6;--muted:#53587a;--accent:#a8530f;--sample:#fdf0e3;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+::selection{background:#f4c89c}
+header{background:var(--ink);color:#fff;padding:20px max(16px,calc((100% - 1120px)/2))}
+h1{font-size:1.75rem;line-height:1.2;margin:0}header p{margin:4px 0 0;color:#cdd0e6}
+.notice{background:var(--sample);padding:10px max(16px,calc((100% - 1120px)/2));border-bottom:1px solid #efd3b6}
+main{max-width:1152px;margin:0 auto;padding:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}
+button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--panel)}
+button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+label{margin-left:auto;display:flex;gap:6px;align-items:center}input{accent-color:var(--accent)}
+h2{font-size:1.25rem;margin:32px 0 8px}p{max-width:70ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.82rem;color:var(--muted);font-weight:600;background:var(--panel)}
+th button{border:0;background:none;padding:0;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.n{text-align:right}
+.s{background:var(--sample)}
+body.real .s{color:transparent;user-select:none}
+body.real .s::after{content:"–";color:var(--muted)}
+body.real .s *{display:none}
+.bar{height:6px;background:var(--accent);border-radius:3px;margin-top:4px;margin-left:auto}
+.sum{display:flex;flex-wrap:wrap;gap:8px 40px;margin:20px 0 0;padding:0;list-style:none}
+.sum b{display:block;font-size:1.5rem}.sum span{padding:0 4px}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>Good Government California: LinkedIn post performance</h1><p>Design mock. Snapshot 3 December 2026.</p></header>
+<div class="notice"><strong>Mock, not an official report.</strong> Shaded cells are invented sample values. Unshaded counts were read from the public page on 3 December 2026.</div>
+<main>
+<nav role="tablist" aria-label="Views">
+<button role="tab" aria-selected="true" data-v="score">Scorecard</button>
+<button role="tab" aria-selected="false" data-v="posts">Posts</button>
+<button role="tab" aria-selected="false" data-v="data">Underlying data</button>
+<button role="tab" aria-selected="false" data-v="health">Data health</button>
+<label><input type="checkbox" id="real"> Hide sample values</label>
+</nav>
+
+<section id="score">
+<ul class="sum">
+<li>Followers<b>72</b></li>
+<li>Reactions, 7 posts<b>12</b></li>
+<li>Reposts, 7 posts<b>21</b></li>
+<li>Comments, 7 posts<b>0</b></li>
+<li>Impressions<b><span class="s">2,140</span></b></li>
+<li>Petition signatures from posts<b><span class="s">19</span></b></li>
+</ul>
+<h2>Which posts got people to act?</h2>
+<p class="muted">Ranked by sample signatures per 1,000 impressions. Seven posts are too few to call a pattern.</p>
+<div class="scroll"><table><thead><tr><th>Post</th><th>Call to action</th><th class="n">Signatures per 1,000</th><th class="n">Engagement rate</th><th class="n">Impressions</th></tr></thead><tbody id="rank"></tbody></table></div>
+<h2>This week's decisions</h2>
+<div class="scroll"><table><thead><tr><th>Decision</th><th>Example</th><th>Owner</th></tr></thead><tbody>
+<tr><td>Repeat</td><td class="s">A printable petition with a QR code</td><td class="s">To be named</td></tr>
+<tr><td>Stop</td><td class="s">Two links in one post</td><td class="s">To be named</td></tr>
+<tr><td>Test</td><td class="s">One direct question, answered in the first comment</td><td class="s">To be named</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="posts" hidden>
+<h2>Posts</h2><p class="muted">Select a column name to sort.</p>
+<div class="scroll"><table><thead><tr id="ph"></tr></thead><tbody id="pb"></tbody></table></div>
+</section>
+
+<section id="data" hidden>
+<h2>posts: one row per post, with date, tags and metadata</h2>
+<div class="scroll"><table><thead><tr><th>post_key</th><th>post_date</th><th>age shown</th><th>format</th><th>topic</th><th>call_to_action</th><th>link</th><th>edited</th></tr></thead><tbody id="meta"></tbody></table></div>
+<h2>post_stats: one row per post per pull</h2>
+<div class="scroll"><table><thead><tr><th>post_key</th><th>pulled_on</th><th class="n">impressions</th><th class="n">clicks</th><th class="n">reactions</th><th class="n">comments</th><th class="n">reposts</th></tr></thead><tbody id="stats"></tbody></table></div>
+<p>A post is unique by <code>post_key</code> (LinkedIn's post ID once available). Stats are unique by post and pull date, so running an import twice changes nothing.</p>
+</section>
+
+<section id="health" hidden>
+<h2>Data health</h2>
+<div class="scroll"><table><thead><tr><th>Source</th><th>Status</th><th>Needed</th></tr></thead><tbody>
+<tr><td>LinkedIn public counts</td><td>Read once by hand, 3 Dec 2026</td><td>Scheduled source</td></tr>
+<tr><td>LinkedIn analytics</td><td>Not connected</td><td>Page access</td></tr>
+<tr><td>Action Network signatures</td><td>Not connected</td><td>Report access and tagged links</td></tr>
+<tr><td>Website visits</td><td>Not connected</td><td>Analytics access</td></tr>
+</tbody></table></div>
+<p>A missing source shows as missing, never as zero.</p>
+</section>
+</main>
+<script>
+// date, impressions, clicks, signatures are SAMPLE values; the rest were read from the public page
+const P=[
+["Legislature must send decisions to the ballot","1w","Quote image","Legislature limits","Answer a question","none","yes",0,0,1,"2026-11-25",260,9,0],
+["California has two kinds of statutes","1w","Video","Initiative statutes","Listen to podcast","podcast","no",0,0,1,"2026-11-23",230,11,0],
+["14 propositions on one ballot","1w","Video","Ballot overload","Listen to podcast","podcast","no",3,0,1,"2026-11-20",340,14,1],
+["Donation match launch","1mo","Link preview","Fundraising","Donate","website","no",1,0,1,"2026-11-02",190,8,0],
+["Ballot review party","1mo","Image with QR code","Ballot overload","Sign petition","QR code","no",1,0,0,"2026-10-28",170,6,4],
+["Officially launching today (copy A)","1mo","Link preview","Launch","Sign petition","Action Network","no",0,0,2,"2026-10-20",210,7,2],
+["Officially launching today (copy B)","1mo","Link preview","Launch","Sign petition","Action Network","no",7,0,15,"2026-10-19",740,41,12]
+].map((r,i)=>{const[t,age,fmt,topic,cta,link,ed,re,co,rp,date,imp,clk,sig]=r;return{key:"li-mock-"+(i+1),t,age,fmt,topic,cta,link,ed,re,co,rp,date,imp,clk,sig,rate:(re+co+rp)/imp*100,per:sig/imp*1000}});
+const $=id=>document.getElementById(id);
+const td=(v,c="")=>`<td class="${c}"><span>${v}</span></td>`;
+const rows=(id,list,f)=>$(id).innerHTML=list.map(p=>`<tr>${f(p)}</tr>`).join("");
+const max=Math.max(...P.map(p=>p.per));
+function rank(){const real=$("real").checked;
+rows("rank",[...P].sort((a,b)=>real?0:b.per-a.per),p=>td(p.t)+td(p.cta)+`<td class="n s"><span>${p.per.toFixed(1)}</span><div class="bar" style="width:${p.per/max*100}%"></div></td>`+td(p.rate.toFixed(1)+"%","n s")+td(p.imp,"n s"));}
+const C=[["Post","t"],["Date","date",1],["Format","fmt"],["Reactions","re",0,1],["Comments","co",0,1],["Reposts","rp",0,1],["Impressions","imp",1,1],["Clicks","clk",1,1],["Signatures","sig",1,1]];
+let key="re",dir=-1;
+function posts(){$("ph").innerHTML=C.map(c=>`<th class="${c[3]?"n":""}" aria-sort="${key===c[1]?(dir<0?"descending":"ascending"):"none"}"><button data-k="${c[1]}">${c[0]}</button></th>`).join("");
+rows("pb",[...P].sort((a,b)=>(a[key]>b[key]?1:a[key]<b[key]?-1:0)*dir),p=>C.map(c=>td(p[c[1]],(c[3]?"n ":"")+(c[2]?"s":""))).join(""));}
+$("ph").onclick=e=>{const k=e.target.dataset.k;if(!k)return;dir=k===key?-dir:-1;key=k;posts()};
+rows("meta",P,p=>td(p.key)+td(p.date,"s")+td(p.age)+td(p.fmt)+td(p.topic)+td(p.cta)+td(p.link)+td(p.ed));
+rows("stats",P,p=>td(p.key)+td("2026-12-03")+td(p.imp,"n s")+td(p.clk,"n s")+td(p.re,"n")+td(p.co,"n")+td(p.rp,"n"));
+rank();posts();
+document.querySelectorAll("[role=tab]").forEach(b=>b.onclick=()=>document.querySelectorAll("[role=tab]").forEach(x=>{x.setAttribute("aria-selected",x===b);$(x.dataset.v).hidden=x!==b}));
+$("real").onchange=e=>{document.body.classList.toggle("real",e.target.checked);rank()};
+</script>
+</body>
+</html>
