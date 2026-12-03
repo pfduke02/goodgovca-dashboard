@@ -1,6 +1,6 @@
 # Hosting, jobs and nightly pulls
 
-Draft, 3 December 2026. Nothing here is created yet.
+Draft, 3 December 2026. Created so far: the repository, the static page and its Access lock. The database and jobs are not built.
 
 ## The constraint on "nightly"
 
