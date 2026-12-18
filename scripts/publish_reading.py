@@ -24,7 +24,10 @@ for r in rows:
     assert r["video_views"] == "" or r["video_views"].isdigit()
 
 def run(*cmd):
-    env = {**os.environ, "CLOUDFLARE_ACCOUNT_ID": "da7a2954edc68888dc5f7cda1675f778"}
+    env = {**os.environ}
+    f = root / ".account-id"  # git-ignored; or set CLOUDFLARE_ACCOUNT_ID in the environment
+    if "CLOUDFLARE_ACCOUNT_ID" not in env and f.exists():
+        env["CLOUDFLARE_ACCOUNT_ID"] = f.read_text().strip()
     return subprocess.run(cmd, cwd=root, env=env, check=True, capture_output=True, text=True).stdout
 
 run(sys.executable, "scripts/build_preview.py")
