@@ -118,7 +118,9 @@ document.querySelectorAll("table.sortable").forEach((t) => t.querySelectorAll("t
 
 export default {
   async fetch(request: Request, env: { DB: any }) {
-    if (new URL(request.url).pathname !== "/") return new Response("Not found", { status: 404 });
+    // Served at "/" on workers.dev and at "/ggca" on petefishman.com (route petefishman.com/ggca*).
+    const path = new URL(request.url).pathname.replace(/^\/ggca(?=\/|$)/, "") || "/";
+    if (path !== "/") return new Response("Not found", { status: 404 });
     const { results } = await env.DB.prepare(SQL).all();
     if (!results.length) return new Response("No readings in the database yet.", { status: 503 });
     return new Response(page(results as Row[]), {
