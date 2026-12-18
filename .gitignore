@@ -4,3 +4,6 @@
 .cloudflare/
 .wrangler/
 node_modules/
+db/local.sqlite
+.claude/
+db/seed.sql
